@@ -1,7 +1,8 @@
 # NIPA GPU Notebook Setup
 
 A one-shot setup script for KakaoCloud NIPA GPU notebook instances.  
-Run it once in the notebook's web terminal right after launching a new notebook.
+Run it once in the notebook's web terminal right after launching a new notebook.  
+To use `kubectl` from your own computer afterwards, see [Use kubectl from your local machine](#use-kubectl-from-your-local-machine).
 
 ## What it does
 
@@ -15,7 +16,7 @@ Run it once in the notebook's web terminal right after launching a new notebook.
 
 ## Prerequisites
 
-- You must be running inside the notebook's **web terminal** (as the `jovyan` user, which already has `sudo` access by default).
+- `setup.bash` must run inside the notebook's **web terminal** (as the `jovyan` user, which already has `sudo` access by default).
 - The workspace volume must have been mounted at `/home/{user-name}` (not the default `/home/jovyan`) when creating the notebook — see the section below.
 
 ## Usage
@@ -78,3 +79,18 @@ Then connect:
 ```bash
 ssh <preferred-name>
 ```
+
+### Use kubectl from your local machine
+With SSH working, `update-kubeconfig-for-kubectl.bash` lets `kubectl` on your own computer reach the cluster with your notebook's permissions; you don't need the cluster's address.
+
+1. Install `kubectl` on your computer.
+2. Clone this repository on your computer.
+3. In that clone, run this with the `Host` name you added to `~/.ssh/config` above:
+
+   ```bash
+   bash update-kubeconfig-for-kubectl.bash <preferred-name>
+   ```
+
+Run it with `--help` to see what it reads and changes.
+
+Kubernetes binds the token to the notebook's pod, so it stops working once that pod is gone, for example after the notebook stops or restarts. Run the script again once you can SSH into the notebook.
